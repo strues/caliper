@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "caliper-client"
+version = "0.1.0"
+description = "Thin read-only client for the Caliper Markets public feed — fetches, verifies the append-only hash chain, and renders. No signal logic."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["caliper", "kalshi", "btc", "forecast", "hash-chain"]
+# Standard library only: urllib for HTTP, tomllib for config, hashlib for the
+# chain. No third-party runtime dependency, so `pipx install` works on a clean
+# machine with nothing but CPython.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+caliper = "caliper.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/strues/caliper"
+Repository = "https://github.com/strues/caliper"
+
+[tool.hatch.build.targets.wheel]
+packages = ["caliper"]
